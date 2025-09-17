@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lançamentos & Studios RJ - Encontre seu Lar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ícones (Heroicons) -->
+    <script src="https://unpkg.com/heroicons@2.1.3/24/outline/index.js"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc; /* Quase branco, suave para os olhos */
+        }
+        /* Nova Paleta de Cores - Verde-Azulado (Teal) */
+        .main-teal { color: #0d9488; } /* Verde-azulado principal */
+        .bg-main-teal { background-color: #0d9488; }
+        
+        .text-charcoal { color: #36454F; } /* Cinza-carvão para textos */
+
+        .btn-primary {
+            background-color: #0d9488; /* Botão com a cor principal */
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #0f766e; /* Tom mais escuro para o hover */
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3);
+        }
+        .property-card {
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease-in-out;
+            /* Animação de entrada */
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+        /* Transição para a imagem dentro do card */
+        .property-card img {
+            transition: transform 0.3s ease-in-out;
+        }
+        /* Efeito de zoom na imagem ao passar o mouse */
+        .property-card:hover img {
+            transform: scale(1.05);
+        }
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .page.active {
+            display: block;
+        }
+        .thumbnail {
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+        .thumbnail:hover, .thumbnail.active {
+            border-color: #0d9488; /* Borda da miniatura ativa */
+        }
+        /* Estilos para os botões de filtro de região */
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9999px;
+            font-weight: 500;
+            color: #475569;
+            transition: all 0.3s ease;
+            background-color: white;
+            cursor: pointer;
+        }
+        .filter-btn:hover {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+        }
+        .filter-btn.active {
+            background-color: #0d9488;
+            color: white;
+            border-color: #0d9488;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        /* Animação para os cards aparecerem */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="bg-white py-4 shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-x-3" onclick="event.preventDefault(); showPage('imoveis')">
+                <!-- SVG Logo -->
+                <svg class="h-10 w-10" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100" height="100" rx="20" fill="#0d9488"/>
+                    <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Poppins, sans-serif" font-size="50" font-weight="bold" fill="white">AL</text>
+                </svg>
+                <span class="text-2xl sm:text-3xl font-bold main-teal">
+                    Lançamentos & Studios RJ
+                </span>
+            </a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" onclick="event.preventDefault(); showPage('imoveis')" class="text-gray-600 hover:main-teal font-medium">Imóveis</a>
+                <!-- Link "Contato" agora redireciona para o WhatsApp -->
+                <a href="https://wa.me/SEUNUMERO?text=Ol%C3%A1!%20Vi%20o%20site%20e%20gostaria%20de%20entrar%20em%20contato." target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:main-teal font-medium">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Banner Hero Section -->
+    <section class="relative bg-cover bg-center text-white" style="background-image: url('https://png.pngtree.com/thumb_back/fh260/background/20230411/pngtree-view-from-the-sugarloaf-mountain-in-rio-de-janeiro-brazil-photo-image_2383503.jpg'); height: 60vh;">
+        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+        <div class="container mx-auto px-6 h-full flex flex-col justify-center items-center text-center relative z-10">
+            <h2 class="text-4xl lg:text-5xl font-bold leading-tight mb-4">O Lar dos Seus Sonhos Espera por Você</h2>
+            <p class="text-lg lg:text-xl mb-8">Encontre imóveis incríveis nos melhores locais do Rio de Janeiro.</p>
+            <a href="#imoveis-page" class="btn-primary py-3 px-10 rounded-full font-semibold text-lg transform hover:scale-105 transition-transform duration-300">
+               Explorar Imóveis
+            </a>
+        </div>
+    </section>
+
+    <!-- Conteúdo Principal -->
+    <main class="container mx-auto px-6 pb-12" id="imoveis-page-container">
+
+        <!-- Barra de Pesquisa -->
+        <section class="py-8 bg-white -mt-16 relative z-20 rounded-lg shadow-md mx-auto max-w-4xl mb-12">
+            <div class="container mx-auto px-6">
+                <div class="flex items-center border border-gray-300 rounded-full p-1">
+                    <div class="pl-3">
+                        <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                        </svg>
+                    </div>
+                    <input type="text" id="search-bar" placeholder="Pesquise por bairro, cidade ou título..." class="w-full py-2 pl-2 pr-4 text-gray-700 bg-transparent focus:outline-none">
+                    <button id="search-button" class="btn-primary rounded-full py-2 px-6 transform hover:scale-105 transition-transform">Pesquisar</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Filtros de Região -->
+        <section class="mb-12">
+            <div id="region-filters" class="flex justify-center flex-wrap gap-x-4 gap-y-3">
+                <button class="filter-btn active" data-region="todos">Todos</button>
+                <button class="filter-btn" data-region="zona-sul">Zona Sul</button>
+                <button class="filter-btn" data-region="zona-oeste">Zona Oeste</button>
+                <button class="filter-btn" data-region="serra">Região Serrana</button>
+                <button class="filter-btn" data-region="niteroi">Niterói</button>
+            </div>
+        </section>
+
+
+        <!-- Página: Lista de Imóveis -->
+        <section id="imoveis-page" class="page active">
+            <h2 class="text-4xl font-bold text-charcoal mb-8 text-center">Nossos Imóveis à Venda</h2>
+            <div id="imoveis-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Os cards dos imóveis serão inseridos aqui pelo JavaScript -->
+            </div>
+        </section>
+
+        <!-- Página: Detalhes do Imóvel -->
+        <section id="detalhe-page" class="page">
+            <div class="mb-8">
+                <a href="#" onclick="event.preventDefault(); showPage('imoveis')" class="inline-flex items-center text-gray-600 hover:main-teal font-semibold">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mr-2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg>
+                    Voltar para a lista
+                </a>
+            </div>
+            <div class="flex flex-col lg:flex-row gap-12 bg-white p-8 rounded-lg shadow-lg">
+                <!-- Galeria de Imagens -->
+                <div class="w-full lg:w-2/3">
+                    <img id="detalhe-imagem-principal" src="" alt="Imagem principal do imóvel" class="w-full h-auto max-h-[500px] object-cover rounded-lg mb-4">
+                    <div id="detalhe-thumbnails" class="grid grid-cols-3 sm:grid-cols-5 gap-3">
+                        <!-- Thumbnails serão inseridas aqui -->
+                    </div>
+                </div>
+                <!-- Descrição do Imóvel -->
+                <div class="w-full lg:w-1/3">
+                    <h2 id="detalhe-titulo" class="text-3xl font-bold text-charcoal mb-2"></h2>
+                    <p id="detalhe-local" class="text-lg text-gray-500 mb-4"></p>
+                    <p id="detalhe-preco" class="text-4xl font-bold main-teal mb-6"></p>
+                    
+                    <h3 class="text-xl font-semibold text-charcoal mb-2 border-b pb-2">Descrição</h3>
+                    <p id="detalhe-descricao" class="text-gray-600 mb-6"></p>
+                    
+                    <h3 class="text-xl font-semibold text-charcoal mb-3 border-b pb-2">Características</h3>
+                    <div id="detalhe-caracteristicas" class="grid grid-cols-2 gap-4 text-gray-700 mb-8">
+                       <!-- Características serão inseridas aqui -->
+                    </div>
+                    
+                    <a id="detalhe-btn-whatsapp" href="#" target="_blank" class="btn-primary w-full text-center py-4 px-8 rounded-lg font-semibold text-lg inline-flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 mr-3"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                        Contatar Corretor
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-16 border-t">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-500">
+            <div class="mb-8">
+                <p class="text-lg font-semibold text-charcoal mb-4">Siga-nos nas Redes Sociais</p>
+                <div class="flex justify-center space-x-6">
+                    <!-- Instagram: trocado hover:main-teal por hover:text-pink-600 -->
+                    <a href="https://instagram.com/SEUPERFIL" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-pink-600 transition-transform duration-300 transform hover:scale-110" title="Instagram">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.585-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.585-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.07-1.645-.07-4.85s.012-3.585.07-4.85c.148-3.225 1.664-4.771 4.919-4.919C8.416 2.175 8.796 2.163 12 2.163m0-2.163C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.281.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98C15.667.014 15.259 0 12 0zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z"/></svg>
+                    </a>
+                    <!-- TikTok: trocado hover:main-teal por hover:text-black -->
+                    <a href="https://tiktok.com/@SEUPERFIL" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-black transition-transform duration-300 transform hover:scale-110" title="TikTok">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-2.43.05-4.86-.95-6.43-2.88-1.57-1.92-2.24-4.59-1.9-7.18.34-2.59 1.84-4.82 3.8-6.33 2.06-1.59 4.67-2.31 7.23-2.26.02 2.58-.01 5.17.01 7.75.01.2-.04.4-.13.58-.21.43-.61.67-1.07.72-.9.11-1.85-.16-2.53-.84-.44-.42-.68-.99-.68-1.59 0-.64.24-1.21.68-1.64.44-.43.99-.67 1.59-.68.9-.01 1.85.16 2.54.83.61.59.98 1.36 1.02 2.21.05 1.05-.25 2.12-.89 2.95-.62.8-1.5 1.26-2.48 1.41-1.19.18-2.38-.11-3.36-.82-.82-.62-1.39-1.5-1.63-2.52-.25-1.05.01-2.14.5-3.08.49-.94 1.25-1.71 2.18-2.25.96-.55 2.08-.81 3.22-.76.04-1.27.02-2.55.02-3.82-1.18-.04-2.35.21-3.42.67-1.11.48-2.11 1.18-2.97 2.05-1.21 1.24-2.03 2.82-2.34 4.56-.31 1.74-.11 3.55.53 5.15 1.44 3.61 5.09 5.92 8.91 5.42 3.82-.5 6.96-3.42 7.79-7.18.2-1.04.28-2.1.28-3.15.01-1.37-.15-2.73-.49-4.05-1.14-4.22-4.9-7.2-9.2-7.11z"/></svg>
+                    </a>
+                    <!-- YouTube: trocado hover:main-teal por hover:text-red-600 -->
+                    <a href="https://youtube.com/c/SEUCANAL" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-red-600 transition-transform duration-300 transform hover:scale-110" title="YouTube">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd"><path d="M21.582 6.186c-.23-.813-.887-1.469-1.7-1.7-1.548-.426-7.882-.426-7.882-.426s-6.334 0-7.882.426c-.813.231-1.469.887-1.7 1.7C2 7.734 2 12 2 12s0 4.266.418 5.814c.23.813.887 1.469 1.7 1.7 1.548.426 7.882.426 7.882.426s6.334 0 7.882-.426c.813-.231 1.469-.887 1.7-1.7C22 16.266 22 12 22 12s0-7.734-.418-5.814zM9.94 15.556V8.444L15.688 12 9.94 15.556z"/></svg>
+                    </a>
+                    <!-- WhatsApp: trocado hover:main-teal por hover:text-green-500 -->
+                    <a href="https://wa.me/SEUNUMERO" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-green-500 transition-transform duration-300 transform hover:scale-110" title="WhatsApp">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zM12.04 20.12c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.36 0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.23.86 5.82 2.45s2.45 3.62 2.45 5.82c0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.07-.39-2.04-1.26-.75-.66-1.25-1.48-1.4-1.73-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.88 2.4 1 2.56.86 1.95 2.1 2.72c.29.18.54.29.83.37.42.12.8.1.1.06.36-.17 1.17-.48 1.33-.94.17-.46.17-.85.12-.94-.05-.09-.17-.14-.42-.26z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <p>&copy; 2025 Lançamentos & Studios RJ. Todos os direitos reservados.</p>
+            <p class="text-sm mt-2">Feito para ajudar você a encontrar o lar dos seus sonhos.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dados dos imóveis (aqui você adicionará seus imóveis)
+        const imoveisData = {
+            'apto-ipanema': {
+                titulo: 'Apartamento Moderno em Ipanema',
+                regiao: 'zona-sul',
+                local: 'Rua Prudente de Morais, Ipanema, Rio de Janeiro',
+                preco: 'R$ 2.500.000',
+                descricao: 'Incrível apartamento de 3 quartos com vista para o mar, totalmente reformado com acabamentos de luxo. Cozinha em conceito aberto, varanda gourmet e 2 vagas de garagem. Prédio com infraestrutura completa.',
+                caracteristicas: { quartos: 3, banheiros: 4, area: 150, vagas: 2 },
+                images: [
+                    'https://placehold.co/800x600/60a5fa/ffffff?text=Sala+Ampla',
+                    'https://placehold.co/800x600/3b82f6/ffffff?text=Cozinha',
+                    'https://placehold.co/800x600/93c5fd/ffffff?text=Quarto+1',
+                    'https://placehold.co/800x600/dbeafe/1f2937?text=Banheiro',
+                    'https://placehold.co/800x600/bfdbfe/1f2937?text=Varanda'
+                ]
+            },
+            'casa-alphaville': {
+                titulo: 'Casa de Condomínio em Alphaville',
+                regiao: 'outros',
+                local: 'Alphaville, Barueri, São Paulo',
+                preco: 'R$ 4.800.000',
+                descricao: 'Maravilhosa casa com 4 suítes, piscina privativa e área de churrasqueira. Ambientes amplos e integrados, com muita luz natural. Condomínio com segurança 24h e clube completo.',
+                caracteristicas: { quartos: 4, banheiros: 6, area: 450, vagas: 4 },
+                images: [
+                    'https://placehold.co/800x600/fb923c/ffffff?text=Fachada',
+                    'https://placehold.co/800x600/f97316/ffffff?text=Piscina',
+                    'https://placehold.co/800x600/fdbf6f/1f2937?text=Sala+de+Estar',
+                    'https://placehold.co/800x600/fed7aa/1f2937?text=Suíte+Master',
+                    'https://placehold.co/800x600/ffedd5/1f2937?text=Área+Gourmet'
+                ]
+            },
+            'cobertura-leblon': {
+                titulo: 'Cobertura Duplex Vista Mar',
+                regiao: 'zona-sul',
+                local: 'Avenida Delfim Moreira, Leblon, Rio de Janeiro',
+                preco: 'R$ 12.000.000',
+                descricao: 'Cobertura cinematográfica com vista panorâmica para a praia do Leblon. Possui piscina privativa, sauna e 4 suítes. Acabamento de altíssimo padrão.',
+                caracteristicas: { quartos: 4, banheiros: 5, area: 380, vagas: 3 },
+                images: [
+                    'https://placehold.co/800x600/818cf8/ffffff?text=Vista+da+Piscina',
+                    'https://placehold.co/800x600/6366f1/ffffff?text=Sala+Superior',
+                    'https://placehold.co/800x600/a5b4fc/1f2937?text=Terraço',
+                    'https://placehold.co/800x600/c7d2fe/1f2937?text=Suíte+com+Vista',
+                    'https://placehold.co/800x600/e0e7ff/1f2937?text=Cozinha+Gourmet'
+                ]
+            },
+            'casa-petropolis': {
+                titulo: 'Casa de Campo em Petrópolis',
+                regiao: 'serra',
+                local: 'Itaipava, Petrópolis, Rio de Janeiro',
+                preco: 'R$ 3.200.000',
+                descricao: 'Refúgio na serra com muito verde e tranquilidade. Casa principal com 5 quartos, casa de hóspedes, piscina, sauna e um lindo jardim. Ideal para quem busca paz e natureza.',
+                caracteristicas: { quartos: 5, banheiros: 6, area: 600, vagas: 5 },
+                images: [
+                    'https://placehold.co/800x600/22c55e/ffffff?text=Casa+e+Jardim',
+                    'https://placehold.co/800x600/16a34a/ffffff?text=Área+da+Piscina',
+                    'https://placehold.co/800x600/4ade80/1f2937?text=Sala+com+Lareira',
+                    'https://placehold.co/800x600/86efac/1f2937?text=Varanda',
+                    'https://placehold.co/800x600/bbf7d0/1f2937?text=Vista+das+Montanhas'
+                ]
+            },
+            'apto-barra': {
+                titulo: 'Apto na Barra da Tijuca',
+                regiao: 'zona-oeste',
+                local: 'Avenida Lúcio Costa, Barra da Tijuca, Rio de Janeiro',
+                preco: 'R$ 1.950.000',
+                descricao: 'Apartamento com 3 suítes em condomínio resort com infraestrutura completa. Varanda gourmet com churrasqueira e vista livre. Ideal para famílias.',
+                caracteristicas: { quartos: 3, banheiros: 4, area: 160, vagas: 2 },
+                images: [
+                    'https://placehold.co/800x600/f472b6/ffffff?text=Varanda+Gourmet',
+                    'https://placehold.co/800x600/ec4899/ffffff?text=Sala+de+Estar',
+                    'https://placehold.co/800x600/f9a8d4/1f2937?text=Piscina+do+Condomínio',
+                    'https://placehold.co/800x600/fbcfe8/1f2937?text=Quarto',
+                    'https://placehold.co/800x600/fce7f3/1f2937?text=Cozinha+Planejada'
+                ]
+            },
+            'casa-niteroi': {
+                titulo: 'Casa Design em Niterói',
+                regiao: 'niteroi',
+                local: 'Itacoatiara, Niterói, Rio de Janeiro',
+                preco: 'R$ 2.900.000',
+                descricao: 'Casa com projeto arquitetônico premiado, integrada à natureza. Ambientes abertos, uso de madeira e vidro, piscina e jardim exuberante.',
+                caracteristicas: { quartos: 4, banheiros: 5, area: 420, vagas: 3 },
+                images: [
+                    'https://placehold.co/800x600/ef4444/ffffff?text=Arquitetura',
+                    'https://placehold.co/800x600/dc2626/ffffff?text=Área+Interna',
+                    'https://placehold.co/800x600/f87171/1f2937?text=Piscina+e+Jardim',
+                    'https://placehold.co/800x600/fca5a5/1f2937?text=Detalhe+Madeira',
+                    'https://placehold.co/800x600/fecaca/1f2937?text=Cozinha'
+                ]
+            },
+            'casa-lapa': {
+                titulo: 'Casa de Vila na Lapa',
+                regiao: 'zona-sul', // Lapa is technically Centro, but grouping for example
+                local: 'Lapa, Rio de Janeiro',
+                preco: 'R$ 1.350.000',
+                descricao: 'Casa charmosa em vila tranquila e silenciosa no coração da Lapa. Totalmente reformada, mantendo as características originais. 3 andares com terraço.',
+                caracteristicas: { quartos: 3, banheiros: 3, area: 180, vagas: 0 },
+                images: [
+                    'https://placehold.co/800x600/f59e0b/ffffff?text=Fachada+Colorida',
+                    'https://placehold.co/800x600/d97706/ffffff?text=Sala+de+Estar',
+                    'https://placehold.co/800x600/fbbf24/1f2937?text=Cozinha+Retrô',
+                    'https://placehold.co/800x600/fcd34d/1f2937?text=Terraço',
+                    'https://placehold.co/800x600/fde68a/1f2937?text=Entrada+da+Vila'
+                ]
+            },
+             'sitio-teresopolis': {
+                titulo: 'Sítio Espetacular em Teresópolis',
+                regiao: 'serra',
+                local: 'Vale dos Eucaliptos, Teresópolis, Rio de Janeiro',
+                preco: 'R$ 2.100.000',
+                descricao: 'Sítio com 20.000m² de área verde, casa principal com 4 quartos, piscina de água natural, pomar, e riacho cortando a propriedade. O paraíso na serra.',
+                caracteristicas: { quartos: 4, banheiros: 4, area: 350, vagas: 10 },
+                images: [
+                    'https://placehold.co/800x600/166534/ffffff?text=Vista+Aérea+do+Sítio',
+                    'https://placehold.co/800x600/15803d/ffffff?text=Casa+Principal',
+                    'https://placehold.co/800x600/16a34a/ffffff?text=Piscina+Natural',
+                    'https://placehold.co/800x600/22c55e/ffffff?text=Riacho',
+                    'https://placehold.co/800x600/4ade80/1f2937?text=Pomar'
+                ]
+            }
+        };
+
+        let currentRegionFilter = 'todos';
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            const pageToShow = document.getElementById(pageId + '-page');
+            if (pageToShow) {
+                pageToShow.classList.add('active');
+            }
+            // Apenas rola para o topo se não for a página de imóveis (para não perder a posição)
+            if (pageId !== 'imoveis') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+        
+        function renderImoveis() {
+            const searchTerm = document.getElementById('search-bar').value.toLowerCase();
+            const grid = document.getElementById('imoveis-grid');
+            grid.innerHTML = ''; // Limpa os imóveis atuais
+
+            let hasResults = false;
+            let cardIndex = 0;
+            for (const imovelId in imoveisData) {
+                const imovel = imoveisData[imovelId];
+                
+                const matchesRegion = currentRegionFilter === 'todos' || imovel.regiao === currentRegionFilter;
+                const textToSearch = (imovel.titulo + ' ' + imovel.local).toLowerCase();
+                const matchesSearch = textToSearch.includes(searchTerm);
+
+                if (matchesRegion && matchesSearch) {
+                    grid.innerHTML += createImovelCard(imovelId, imovel, cardIndex);
+                    hasResults = true;
+                    cardIndex++;
+                }
+            }
+
+            if (!hasResults) {
+                grid.innerHTML = `<p class="text-center text-gray-500 col-span-1 sm:col-span-2 lg:col-span-3">Nenhum imóvel encontrado com os filtros selecionados.</p>`;
+            }
+        }
+
+        function showImovelDetail(imovelId) {
+            const imovel = imoveisData[imovelId];
+            if (!imovel) return;
+
+            document.getElementById('detalhe-imagem-principal').src = imovel.images[0];
+            document.getElementById('detalhe-titulo').innerText = imovel.titulo;
+            document.getElementById('detalhe-local').innerText = imovel.local;
+            document.getElementById('detalhe-preco').innerText = imovel.preco;
+            document.getElementById('detalhe-descricao').innerText = imovel.descricao;
+
+            // Preenche características
+            const caracContainer = document.getElementById('detalhe-caracteristicas');
+            caracContainer.innerHTML = `
+                <span class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mr-2 main-teal"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h6.375a.375.375 0 0 1 .375.375v1.5a.375.375 0 0 1-.375.375H9a.375.375 0 0 1-.375-.375v-1.5A.375.375 0 0 1 9 6.75Zm.75 4.5h4.875a.375.375 0 0 1 .375.375v1.5a.375.375 0 0 1-.375.375H9.75a.375.375 0 0 1-.375-.375v-1.5a.375.375 0 0 1 .375-.375Z" /></svg>${imovel.caracteristicas.quartos} Quartos</span>
+                <span class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mr-2 main-teal"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Z" /></svg>${imovel.caracteristicas.banheiros} Banheiros</span>
+                <span class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mr-2 main-teal"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 2.25H17.25a2.25 2.25 0 0 1 2.25 2.25v15a2.25 2.25 0 0 1-2.25 2.25H6.75a2.25 2.25 0 0 1-2.25-2.25v-15A2.25 2.25 0 0 1 6.75 2.25Z" /></svg>${imovel.caracteristicas.area} m²</span>
+                <span class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mr-2 main-teal"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.125-.504 1.125-1.125V14.25m-17.25 4.5v-1.875a3.375 3.375 0 0 1 3.375-3.375h9.75a3.375 3.375 0 0 1 3.375 3.375v1.875M10.5 6h3.75m-3.75 0h3.75M10.5 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Zm11.25 0a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg>${imovel.caracteristicas.vagas} Vagas</span>`;
+
+            // Popula thumbnails
+            const thumbnailsContainer = document.getElementById('detalhe-thumbnails');
+            thumbnailsContainer.innerHTML = '';
+            imovel.images.forEach((imgSrc, index) => {
+                const img = document.createElement('img');
+                img.src = imgSrc;
+                img.alt = `Imagem ${index + 1} de ${imovel.titulo}`;
+                img.classList.add('thumbnail', 'rounded-md', 'h-24', 'w-full', 'object-cover');
+                if (index === 0) img.classList.add('active');
+                img.onclick = () => {
+                    document.getElementById('detalhe-imagem-principal').src = imgSrc;
+                    document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+                    img.classList.add('active');
+                };
+                thumbnailsContainer.appendChild(img);
+            });
+            
+            // Cria o link do WhatsApp
+            const whatsappMessage = encodeURIComponent(`Olá! Tenho interesse no imóvel: ${imovel.titulo}. Gostaria de mais informações.`);
+            // IMPORTANTE: Substitua 'SEUNUMERO' pelo seu número de WhatsApp com código do país (ex: 5511999998888)
+            const whatsappUrl = `https://wa.me/SEUNUMERO?text=${whatsappMessage}`;
+            document.getElementById('detalhe-btn-whatsapp').href = whatsappUrl;
+
+            showPage('detalhe');
+        }
+        
+        function createImovelCard(imovelId, imovel, index) {
+            return `
+                <div class="property-card bg-white rounded-lg overflow-hidden" style="animation-delay: ${index * 100}ms">
+                    <img src="${imovel.images[0]}" alt="${imovel.titulo}" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-charcoal truncate">${imovel.titulo}</h3>
+                        <p class="text-gray-500 text-sm mb-4">${imovel.local}</p>
+                        <div class="flex justify-between items-center mb-4 text-sm text-gray-700">
+                           <span class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4 mr-1 main-teal"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h6.375a.375.375 0 0 1 .375.375v1.5a.375.375 0 0 1-.375.375H9a.375.375 0 0 1-.375-.375v-1.5A.375.375 0 0 1 9 6.75Zm.75 4.5h4.875a.375.375 0 0 1 .375.375v1.5a.375.375 0 0 1-.375.375H9.75a.375.375 0 0 1-.375-.375v-1.5a.375.375 0 0 1 .375-.375Z" /></svg>${imovel.caracteristicas.quartos} Qts</span>
+                           <span class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4 mr-1 main-teal"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Z" /></svg>${imovel.caracteristicas.banheiros} Ban</span>
+                           <span class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4 mr-1 main-teal"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 2.25H17.25a2.25 2.25 0 0 1 2.25 2.25v15a2.25 2.25 0 0 1-2.25 2.25H6.75a2.25 2.25 0 0 1-2.25-2.25v-15A2.25 2.25 0 0 1 6.75 2.25Z" /></svg>${imovel.caracteristicas.area} m²</span>
+                        </div>
+                        <p class="text-2xl font-semibold main-teal mb-5">${imovel.preco}</p>
+                        <a href="#" onclick="event.preventDefault(); showImovelDetail('${imovelId}')" class="btn-primary w-full text-center py-2 px-4 rounded-lg font-medium">Ver detalhes</a>
+                    </div>
+                </div>
+            `;
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('search-bar');
+            const searchButton = document.getElementById('search-button');
+            const regionFilters = document.getElementById('region-filters');
+
+            // Event listener para os botões de região
+            regionFilters.addEventListener('click', (event) => {
+                if (event.target.classList.contains('filter-btn')) {
+                    // Remove a classe 'active' de todos
+                    regionFilters.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                    // Adiciona 'active' ao botão clicado
+                    event.target.classList.add('active');
+                    currentRegionFilter = event.target.dataset.region;
+                    renderImoveis();
+                }
+            });
+
+            // Adiciona funcionalidade de pesquisa ao botão e à tecla Enter
+            searchButton.addEventListener('click', renderImoveis);
+            searchInput.addEventListener('keyup', (event) => {
+                if (event.key === 'Enter') {
+                    renderImoveis();
+                }
+            });
+
+            // Renderiza todos os imóveis inicialmente
+            renderImoveis();
+        });
+    </script>
+</body>
+</html>
+
